@@ -149,8 +149,8 @@ module.exports = class User {
 
   static completePasswordReset(email, password, token) {
     return new Promise((resolve, reject) => {
-      if (typeof email !== 'string' || typeof token !== 'string' || token === '') {
-        return reject('Reset token is empty');
+      if (typeof email !== 'string' || typeof password !== 'string' || typeof token !== 'string' || token === '') {
+        return reject('Invalid password reset input');
       }
       UserModel.findOne({ email: email, resetToken: token }, (err, user) => {
         if (user === null || user === undefined) {
